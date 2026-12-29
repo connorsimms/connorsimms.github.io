@@ -1,0 +1,77 @@
+---
+// Shared page shell: <head>, navigation and footer
+import '../styles/global.css';
+import { site, links } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.tagline } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+
+const nav = [
+  { label: 'Writing', href: '/writing/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'About', href: '/about/' },
+];
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const Brand = isHome ? 'h1' : 'span';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <!-- Start fetching the main font right away instead of after the CSS is read. -->
+    <link rel="preload" href="/fonts/IBMPlexMono-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <Brand class="brand"><a href="/">{site.name}</a></Brand>
+        <nav>
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="site-footer muted">
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+  .site-header a { color: var(--text); text-decoration: none; }
+  .site-header a:hover, .site-header a[aria-current='page'] { text-decoration: underline; }
+  .brand { margin: 0; font-size: var(--text-base); font-weight: var(--weight-bold); }
+  nav { display: flex; gap: var(--space-4); }
+  @media (max-width: 30rem) {
+    nav { gap: var(--space-3); }
+  }
+  .site-footer {
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+  }
+  .site-footer a { color: var(--muted); }
+</style>

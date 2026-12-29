@@ -1,0 +1,29 @@
+---
+import type { Project } from '../data/site';
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+---
+
+<ul class="rows">
+  {projects.map((p) => (
+    <li>
+      <a href={p.repo}>{p.name}</a>
+      <span>
+        {p.description}
+        <span class="meta muted">
+          {p.language && <span>{p.language}</span>}
+          {p.demo && <a href={p.demo}>demo</a>}
+          {p.writeup && <a href={p.writeup}>writeup</a>}
+        </span>
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .meta { display: flex; gap: var(--space-3); font-size: var(--text-sm); }
+  .meta a { color: var(--muted); }
+</style>

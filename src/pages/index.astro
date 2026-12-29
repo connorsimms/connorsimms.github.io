@@ -1,15 +1,21 @@
 ---
-const title = 'Connor Simms';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { site, projects } from '../data/site';
+import { getPosts } from '../lib/posts';
+
+const recent = (await getPosts()).slice(0, 5);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <h1>{title}</h1>
-    <p>Site under construction.</p>
-  </body>
-</html>
+<Base>
+  <p>{site.tagline}</p>
+  <p class="muted">{site.interests}</p>
+
+  <h2>Recent writing</h2>
+  <PostList posts={recent} />
+  {recent.length > 0 && <p><a href="/writing/">All writing</a></p>}
+
+  <h2>Selected projects</h2>
+  <ProjectList projects={projects} />
+</Base>
